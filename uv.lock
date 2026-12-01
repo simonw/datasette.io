@@ -591,7 +591,7 @@ requires-dist = [
     { name = "datasette-render-markdown", specifier = ">=2.2.1" },
     { name = "datasette-template-sql" },
     { name = "datasette-turnstile", specifier = "==0.1a3" },
-    { name = "dogsheep-beta", specifier = ">=0.11" },
+    { name = "dogsheep-beta", specifier = ">=0.11.1" },
     { name = "feedparser" },
     { name = "github-to-sqlite", specifier = ">=2.9.1" },
     { name = "html5lib" },
@@ -712,7 +712,7 @@ wheels = [
 
 [[package]]
 name = "dogsheep-beta"
-version = "0.11"
+version = "0.11.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -720,9 +720,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "sqlite-utils" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/58/da/8535cc14960f368036232c7d28ff6830ddaf7536a61f8e4ad579e0f5d755/dogsheep_beta-0.11.tar.gz", hash = "sha256:310e7fdb5cde03dce32d7c3e7cdb9fa3223a540bad9416d25aaab9203261601b", size = 9602, upload-time = "2026-04-08T17:53:24.621Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b9/20/0d90591a63ea204acf1874065727362e9ecf6e5affbf0ef356e51b117a74/dogsheep_beta-0.11.1.tar.gz", hash = "sha256:0ef6e8e68d68bc5c642186527237c51f29fb72b2403298e9660af51ba9be2acd", size = 9792, upload-time = "2026-12-01T01:11:33.733Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d1/81/dcad025e2defba8c836971e344b8d0076d2d383e3edb463a4bc17cb79252/dogsheep_beta-0.11-py3-none-any.whl", hash = "sha256:455e77419a73cb73ec2f798907e94c4b52222ebef29b3459293b22be9f6cce84", size = 11229, upload-time = "2026-04-08T17:53:23.238Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/8a/a304a22895da8712aeada7bb39ca3d3f219e3a4ce1bb10a2d6cddc66e4af/dogsheep_beta-0.11.1-py3-none-any.whl", hash = "sha256:8116dc0d62fd1fc6d34e4079aa70164537e8e38ca9353b9c70fa302e92fdeacd", size = 11384, upload-time = "2026-12-01T01:11:32.698Z" },
 ]
 
 [[package]]

@@ -36,6 +36,6 @@ datasette publish fly \
   --install='datasette-ip-rate-limit==0.1a0' \
   --install=html5lib \
   --install=beautifulsoup4 \
-  --install='dogsheep-beta>=0.11' \
+  --install='dogsheep-beta>=0.11.1' \
   --install=httpx \
   --extra-options '--config templates/datasette.yml'

@@ -19,7 +19,7 @@ dependencies = [
     "datasette-render-markdown>=2.2.1",
     "datasette-template-sql",
     "datasette-turnstile==0.1a3",
-    "dogsheep-beta>=0.11",
+    "dogsheep-beta>=0.11.1",
     "feedparser",
     "github-to-sqlite>=2.9.1",
     "html5lib",
