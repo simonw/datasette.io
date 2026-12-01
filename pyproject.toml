@@ -6,7 +6,7 @@ requires-python = ">=3.12"
 dependencies = [
     "beautifulsoup4",
     "click",
-    "datasette>=1.0a44",
+    "datasette>=1.0a45",
     "datasette-atom==0.11a0",
     "datasette-charts==0.1a0",
     "datasette-cluster-map>=0.19",
