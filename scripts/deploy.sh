@@ -24,7 +24,8 @@ datasette publish fly \
   --install=Pygments \
   --install=datasette-template-sql \
   --install=python-dateutil \
-  --install='datasette-charts==0.1a0' \
+  --install='datasette-charts==0.5a0' \
+  --install='datasette-charts-pie==0.1a0' \
   --install='datasette-atom==0.11a0' \
   --install='datasette-graphql==3.0a1' \
   --install='datasette-referrer-policy==0.1' \

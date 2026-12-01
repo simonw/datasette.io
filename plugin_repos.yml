@@ -15,6 +15,10 @@
   tags:
   - Visualization
   extra_search: plot chart graph
+- repo: datasette/datasette-charts-pie
+  tags:
+  - Visualization
+  extra_search: plot chart graph pie
 - repo: simonw/datasette-auth-github
   tags:
   - Authentication
