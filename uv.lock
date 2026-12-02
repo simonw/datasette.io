@@ -440,7 +440,7 @@ wheels = [
 
 [[package]]
 name = "datasette"
-version = "1.0a45"
+version = "1.0a46"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
@@ -461,9 +461,9 @@ dependencies = [
     { name = "sqlite-utils" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e2/0d/e5450fe4dc9c01d150199b766d3ab538a5caf6cdec5c82fab30c663b2118/datasette-1.0a45.tar.gz", hash = "sha256:f737766ad72cc83ab130a8df5a3cc45dae2e772d97da549eeb4ad566a6416ab1", size = 1273173, upload-time = "2026-12-01T00:09:59.46Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/58/73/afd49e6f3cd8631c8d0531f41c0041c01422c386ff77dd502c70edd0da3b/datasette-1.0a46.tar.gz", hash = "sha256:b0d84b52db9efe4bb9a4a9282c6d528bac8f3dbfde07375d724710791481a51a", size = 1309057, upload-time = "2026-12-01T23:13:52.189Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/53/cb/679d56507b53263d89d3868b333d238f6da7ad98c7f26dcce47dc05335eb/datasette-1.0a45-py3-none-any.whl", hash = "sha256:4eb54b985a8674f96fa0c40280b28c0bc979404c3d4d4f667f1a0637d773f01d", size = 837732, upload-time = "2026-12-01T00:09:57.574Z" },
+    { url = "https://files.pythonhosted.org/packages/57/5f/c4bc77d4b471bf9188e7e6fd2870741a01eac54d9252ba72d8536c381e14/datasette-1.0a46-py3-none-any.whl", hash = "sha256:88d2e35b3a5fbc80c79c2bcdeaf5065ca569355ab76938482b53ab5a3a2ddd82", size = 862796, upload-time = "2026-12-01T23:13:50.46Z" },
 ]
 
 [[package]]
@@ -592,7 +592,7 @@ dev = [
 requires-dist = [
     { name = "beautifulsoup4" },
     { name = "click" },
-    { name = "datasette", specifier = ">=1.0a45" },
+    { name = "datasette", specifier = ">=1.0a46" },
     { name = "datasette-atom", specifier = "==0.11a0" },
     { name = "datasette-charts", specifier = "==0.5a0" },
     { name = "datasette-charts-pie", specifier = "==0.1a0" },
