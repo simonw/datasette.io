@@ -1,3 +1,8 @@
+- date: 2026-12-01
+  body: |-
+    Datasette [1.0a46](https://docs.datasette.io/en/latest/changelog.html#a46-2026-12-01) can now handle imports of huge CSV or TSV files directly from the user's browser. The new alpha also improves they way foreign key relationships are treated by the row page.
+
+    The release is accompanied by a [short demo video](https://www.youtube.com/watch?v=_M0VqicJWqA) showcasing the new feature. This is the first in an advent series, with one new feature demo planned for the next 24 days leading up to Christmas.
 - date: 2026-11-30
   body: |-
     Datasette [1.0a45](https://docs.datasette.io/en/latest/changelog.html#a45-2026-11-30) introduces a significant new feature: support for displaying and editing **many-to-many relationships** directly from Datasette's table and row pages. The [documentation](https://docs.datasette.io/en/latest/many_to_many.html) has details and screenshots, or you can watch a demo video [in the PR for the new feature](https://github.com/simonw/datasette/pull/3133).
