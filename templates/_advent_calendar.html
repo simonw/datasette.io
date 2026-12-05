@@ -1,4 +1,19 @@
-    {% set days = advent_days() %}
+    {# One row per day, 1-25; "open" days are the ones in the advent table (built from advent.yaml) #}
+    {% set days = sql("""
+    with recursive calendar(day) as (
+      select 1 union all select day + 1 from calendar where day < 25
+    )
+    select
+      calendar.day,
+      advent.video_id is not null as open,
+      advent.title,
+      advent.video_id,
+      advent.link,
+      advent.notes
+    from calendar
+      left join advent on advent.day = calendar.day
+    order by calendar.day
+    """, database="content") %}
     {% set open_days = days|selectattr("open")|list %}
     <section class="advent" aria-labelledby="advent-title">
       <div class="advent-header">

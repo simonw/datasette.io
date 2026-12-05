@@ -23,6 +23,10 @@ check_sqlite_db() {
 sqlite-utils content.db 'drop table if exists news'
 yaml-to-sqlite content.db news news.yaml
 
+# Populate advent table for the homepage advent calendar
+sqlite-utils content.db 'drop table if exists advent'
+yaml-to-sqlite content.db advent advent.yaml --pk day
+
 # Populate example_csvs
 sqlite-utils content.db 'drop table if exists example_csvs'
 yaml-to-sqlite content.db example_csvs example_csvs.yml

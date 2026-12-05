@@ -3,6 +3,9 @@
 # To open a door, add an entry for that day. Days without an entry
 # are shown on the homepage as closed doors.
 #
+# scripts/build.sh loads this file into the advent table in content.db,
+# which templates/_advent_calendar.html queries.
+#
 #   day:      1-25
 #   title:    short title for the video
 #   video_id: YouTube video ID
