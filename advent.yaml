@@ -4,15 +4,18 @@
 # are shown on the homepage as closed doors.
 #
 # scripts/build.sh loads this file into the advent table in content.db,
-# which templates/_advent_calendar.html queries.
+# which templates/_advent_calendar.html queries. The calendar is shown
+# on the homepage and at /advent, with #2026 and #2026-day-1 style links.
 #
+#   year:     which calendar this belongs to
 #   day:      1-25
 #   title:    short title for the video
 #   video_id: YouTube video ID
 #   link:     optional URL to longer accompanying notes
 #   notes:    Markdown notes displayed next to the video
 
-- day: 1
+- year: 2026
+  day: 1
   title: Large CSV imports in Datasette
   video_id: _M0VqicJWqA
   link: https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/
@@ -21,7 +24,8 @@
 
     Watch Simon import 26,000 rows of [iNaturalist](https://www.inaturalist.org/) pelican observation data, analyze the data through facets, and demonstrate a new UI for selecting and reordering the columns in a table.
 
-- day: 2
+- year: 2026
+  day: 2
   title: Datasette Charts
   video_id: gRBVV3mzfgA
   link: https://simonwillison.net/2026/Dec/2/datasette-charts/
@@ -30,7 +34,8 @@
 
     This demo takes iNaturalist sightings of brown pelicans and explores them using maps, line charts, bar charts, calendar heatmaps and box charts.
 
-- day: 3
+- year: 2026
+  day: 3
   title: Creating tables and data entry in Datasette
   video_id: i3dfR7xm3iI
   link: https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/
@@ -38,7 +43,8 @@
     Today's video covers creating tables in Datasette, inserting and updating data, altering tables, and setting up foreign key and many-to-many relationships.
 
     It also shows the new ability to set the "label column" for a table ([added in Datasette 1.0a47](https://docs.datasette.io/en/latest/changelog.html#label-templates-and-setting-a-table-s-label-column)), so that when that table is included in a relationship Datasette knows which columns to use to summarize it.
-- day: 4
+- year: 2026
+  day: 4
   title: Datasette in WebAssembly using Datasette Lite
   video_id: NbAp4H3FQms
   link: https://simonwillison.net/2026/Dec/4/datasette-lite/

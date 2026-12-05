@@ -1,4 +1,6 @@
-    {# One row per day, 1-25; "open" days are the ones in the advent table (built from advent.yaml) #}
+    {# Calendar for one year. Include with advent_year set, optionally advent_heading.
+       One row per day, 1-25; "open" days are the ones in the advent table (built from advent.yaml).
+       The section id is the year and each day is YEAR-day-N, so #2026 and #2026-day-1 links work. #}
     {% set days = sql("""
     with recursive calendar(day) as (
       select 1 union all select day + 1 from calendar where day < 25
@@ -11,18 +13,18 @@
       advent.link,
       advent.notes
     from calendar
-      left join advent on advent.day = calendar.day
+      left join advent on advent.day = calendar.day and advent.year = :year
     order by calendar.day
-    """, database="content") %}
+    """, {"year": advent_year}, database="content") %}
     {% set open_days = days|selectattr("open")|list %}
-    <section class="advent" aria-labelledby="advent-title">
+    <section class="advent" id="{{ advent_year }}" aria-labelledby="advent-{{ advent_year }}-title">
       <div class="advent-header">
-        <h2 id="advent-title">Datasette Advent</h2>
+        <h2 id="advent-{{ advent_year }}-title">{{ advent_heading or "Datasette Advent" }}</h2>
         <p class="advent-intro">Datasette is a tool for exploring and publishing data. It gained a <em>lot</em> of new features this year, so every day through December 25th we are opening a door on a short video demonstrating one of them. New here? <a href="https://docs.datasette.io/en/stable/getting_started.html">Get started with Datasette</a> or <a href="/global-power-plants/global-power-plants">try a demo</a>.</p>
       </div>
       <div class="advent-stage">
         {% for day in open_days %}
-        <article class="advent-day" id="day-{{ day.day }}" data-day="{{ day.day }}">
+        <article class="advent-day" id="{{ advent_year }}-day-{{ day.day }}" data-day="{{ day.day }}">
           <div class="advent-video">
             <lite-youtube videoid="{{ day.video_id }}" playlabel="Play: {{ day.title }}"></lite-youtube>
           </div>
@@ -41,7 +43,7 @@
         {% for day in days %}
         <li>
           {% if day.open %}
-          <a class="door door-open" href="#day-{{ day.day }}" data-day="{{ day.day }}" style="background-image: url('https://i.ytimg.com/vi/{{ day.video_id }}/mqdefault.jpg')">
+          <a class="door door-open" href="#{{ advent_year }}-day-{{ day.day }}" data-day="{{ day.day }}" style="background-image: url('https://i.ytimg.com/vi/{{ day.video_id }}/mqdefault.jpg')">
             <span class="door-number">{{ day.day }}</span>
             <span class="door-title">{{ day.title }}</span>
             <span class="door-cover" aria-hidden="true"><span class="door-half door-half-left"></span><span class="door-half door-half-right"></span><span class="door-cover-number">{{ day.day }}</span></span>
@@ -56,11 +58,12 @@
         {% endfor %}
       </ol>
       <div class="advent-replay-wrap"><button type="button" class="advent-replay" hidden>Open the doors</button></div>
-    </section>
     <script>
     (function () {
-      var section = document.querySelector(".advent");
-      if (!section) { return; }
+      // This script sits inside its own calendar, so several can share a page
+      var section = document.currentScript.parentNode;
+      var year = section.id;
+      var stage = section.querySelector(".advent-stage");
       var days = Array.prototype.slice.call(section.querySelectorAll(".advent-day"));
       var doors = Array.prototype.slice.call(section.querySelectorAll("a.door"));
       if (!days.length) { return; }
@@ -88,16 +91,19 @@
         });
         return true;
       }
+      // #2026-day-3 opens that day in this calendar and scrolls to it
       function showFromHash() {
-        var match = /^#day-(\d+)$/.exec(location.hash);
-        return !!match && show(match[1]);
+        var match = /^#(\d+)-day-(\d+)$/.exec(location.hash);
+        if (!match || match[1] !== year || !show(match[2])) { return false; }
+        stage.scrollIntoView({ block: "start" });
+        return true;
       }
       doors.forEach(function (a) {
         a.addEventListener("click", function (ev) {
           ev.preventDefault();
           show(a.dataset.day);
-          history.replaceState(null, "", "#day-" + a.dataset.day);
-          section.querySelector(".advent-stage").scrollIntoView({ block: "nearest" });
+          history.replaceState(null, "", "#" + year + "-day-" + a.dataset.day);
+          stage.scrollIntoView({ block: "nearest" });
         });
       });
       // "Open the doors": shut every open door, then swing them open in order
@@ -142,3 +148,4 @@
       if (!showFromHash()) { show(days[days.length - 1].dataset.day); }
     })();
     </script>
+    </section>

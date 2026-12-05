@@ -22,6 +22,7 @@ function test_path_contains {
 
 test_path "/"
 test_path_contains "/" "Datasette Advent"
+test_path_contains "/advent" "2026-day-1"
 test_path "/for"
 test_path "/for/exploratory-analysis"
 test_path "/plugins"

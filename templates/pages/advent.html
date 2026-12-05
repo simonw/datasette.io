@@ -1,0 +1,21 @@
+{% extends "page_base.html" %}
+
+{% block title %}Datasette Advent{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="/static/lite-yt-embed.css" />
+<script src="/static/lite-yt-embed.js"></script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@datasetteproj">
+<meta property="og:url" content="https://datasette.io/advent">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Datasette Advent">
+<meta property="og:description" content="A short video demonstrating a new Datasette feature, every day through December 25th.">
+<meta property="og:image" content="https://datasette.io/static/datasette-card.png">
+{% endblock %}
+
+{% block content %}
+<h1 class="visually-hidden">Datasette Advent</h1>
+{# One calendar per year, newest first. Link to a year with #2026 or a day with #2026-day-1 #}
+{% with advent_year = 2026, advent_heading = "Datasette Advent 2026" %}{% include "_advent_calendar.html" %}{% endwith %}
+{% endblock %}
