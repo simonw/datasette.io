@@ -19,8 +19,8 @@
     {% set open_days = days|selectattr("open")|list %}
     <section class="advent" id="{{ advent_year }}" aria-labelledby="advent-{{ advent_year }}-title">
       <div class="advent-header">
-        <h2 id="advent-{{ advent_year }}-title">{{ advent_heading or "Datasette Advent" }}</h2>
-        <p class="advent-intro">Datasette is a tool for exploring and publishing data. It gained a <em>lot</em> of new features this year, so every day through December 25th we are opening a door on a short video demonstrating one of them. New here? <a href="https://docs.datasette.io/en/stable/getting_started.html">Get started with Datasette</a> or <a href="/global-power-plants/global-power-plants">try a demo</a>.</p>
+        <h2 id="advent-{{ advent_year }}-title"><a href="/advent#{{ advent_year }}" style="color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.45); text-decoration-thickness: 2px; text-underline-offset: 0.18em">{{ advent_heading or "Datasette Advent" }}</a></h2>
+        <p class="advent-intro">Datasette is a tool for exploring and publishing data. It gained a <em>lot</em> of new features this year, so every day through December 25th we are publishing a short video demonstrating one of them. New here? <a href="https://docs.datasette.io/en/stable/getting_started.html">Get started with Datasette</a> or <a href="/global-power-plants/global-power-plants">try a demo</a>.</p>
       </div>
       <div class="advent-stage">
         {% for day in open_days %}
