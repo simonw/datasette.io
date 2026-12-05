@@ -1,0 +1,129 @@
+    {% set days = advent_days() %}
+    {% set open_days = days|selectattr("open")|list %}
+    <section class="advent" aria-labelledby="advent-title">
+      <div class="advent-header">
+        <h2 id="advent-title">Datasette Advent</h2>
+        <p class="advent-intro">Datasette is a tool for exploring and publishing data. It gained a <em>lot</em> of new features this year, so every day through December 25th we are opening a door on a short video demonstrating one of them. New here? <a href="https://docs.datasette.io/en/stable/getting_started.html">Get started with Datasette</a> or <a href="/global-power-plants/global-power-plants">try a demo</a>.</p>
+      </div>
+      <div class="advent-stage">
+        {% for day in open_days %}
+        <article class="advent-day" id="day-{{ day.day }}" data-day="{{ day.day }}">
+          <div class="advent-video">
+            <lite-youtube videoid="{{ day.video_id }}" playlabel="Play: {{ day.title }}"></lite-youtube>
+          </div>
+          <div class="advent-notes">
+            <h3><span class="advent-day-label">Day {{ day.day }}</span> {{ day.title }}</h3>
+            {{ render_markdown(day.notes) }}
+            <p class="advent-links">
+              <a href="https://www.youtube.com/watch?v={{ day.video_id }}">Watch on YouTube</a>
+              {% if day.link %}<a href="{{ day.link }}">More notes on this video</a>{% endif %}
+            </p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <ol class="advent-doors">
+        {% for day in days %}
+        <li>
+          {% if day.open %}
+          <a class="door door-open" href="#day-{{ day.day }}" data-day="{{ day.day }}" style="background-image: url('https://i.ytimg.com/vi/{{ day.video_id }}/mqdefault.jpg')">
+            <span class="door-number">{{ day.day }}</span>
+            <span class="door-title">{{ day.title }}</span>
+            <span class="door-cover" aria-hidden="true"><span class="door-half door-half-left"></span><span class="door-half door-half-right"></span><span class="door-cover-number">{{ day.day }}</span></span>
+          </a>
+          {% else %}
+          <span class="door door-closed" title="Opens December {{ day.day }}">
+            <span class="door-number">{{ day.day }}</span>
+            <span class="visually-hidden"> - opens December {{ day.day }}</span>
+          </span>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      <div class="advent-replay-wrap"><button type="button" class="advent-replay" hidden>Open the doors</button></div>
+    </section>
+    <script>
+    (function () {
+      var section = document.querySelector(".advent");
+      if (!section) { return; }
+      var days = Array.prototype.slice.call(section.querySelectorAll(".advent-day"));
+      var doors = Array.prototype.slice.call(section.querySelectorAll("a.door"));
+      if (!days.length) { return; }
+      function show(n) {
+        n = String(n);
+        if (!days.some(function (d) { return d.dataset.day === n; })) { return false; }
+        days.forEach(function (d) {
+          var active = d.dataset.day === n;
+          if (!active) {
+            // Swap in a fresh player so a video that is playing stops
+            var yt = d.querySelector("lite-youtube.lyt-activated");
+            if (yt) {
+              var fresh = yt.cloneNode(false);
+              fresh.classList.remove("lyt-activated");
+              yt.replaceWith(fresh);
+            }
+          }
+          d.hidden = !active;
+        });
+        doors.forEach(function (a) {
+          var current = a.dataset.day === n;
+          a.classList.toggle("door-current", current);
+          if (current) { a.setAttribute("aria-current", "true"); }
+          else { a.removeAttribute("aria-current"); }
+        });
+        return true;
+      }
+      function showFromHash() {
+        var match = /^#day-(\d+)$/.exec(location.hash);
+        return !!match && show(match[1]);
+      }
+      doors.forEach(function (a) {
+        a.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          show(a.dataset.day);
+          history.replaceState(null, "", "#day-" + a.dataset.day);
+          section.querySelector(".advent-stage").scrollIntoView({ block: "nearest" });
+        });
+      });
+      // "Open the doors": shut every open door, then swing them open in order
+      var replay = section.querySelector(".advent-replay");
+      function sparkle(li) {
+        for (var i = 0; i < 7; i++) {
+          var s = document.createElement("span");
+          s.className = "advent-sparkle" + (i % 3 === 0 ? " advent-sparkle-white" : "");
+          var size = 8 + Math.random() * 10;
+          s.style.width = s.style.height = size + "px";
+          s.style.left = (-6 + Math.random() * 106) + "%";
+          s.style.top = (-18 + Math.random() * 118) + "%";
+          s.style.animationDelay = Math.round(Math.random() * 300) + "ms";
+          s.addEventListener("animationend", function () { this.remove(); });
+          li.appendChild(s);
+        }
+      }
+      if (replay && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        replay.hidden = false;
+        replay.addEventListener("click", function () {
+          replay.disabled = true;
+          var gap = Math.min(450, 4500 / doors.length);
+          doors.forEach(function (a) { a.classList.add("cover-on"); });
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              doors.forEach(function (a) { a.classList.add("is-shut"); });
+            });
+          });
+          doors.forEach(function (a, i) {
+            setTimeout(function () {
+              a.classList.remove("is-shut");
+              sparkle(a.parentNode);
+              setTimeout(function () { a.classList.remove("cover-on"); }, 500);
+              if (i === doors.length - 1) {
+                setTimeout(function () { replay.disabled = false; }, 600);
+              }
+            }, 1000 + i * gap);
+          });
+        });
+      }
+      window.addEventListener("hashchange", showFromHash);
+      if (!showFromHash()) { show(days[days.length - 1].dataset.day); }
+    })();
+    </script>

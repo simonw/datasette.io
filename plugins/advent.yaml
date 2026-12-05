@@ -1,0 +1,45 @@
+# Datasette Advent 2026 - one video a day through December 25th.
+#
+# To open a door, add an entry for that day. Days without an entry
+# are shown on the homepage as closed doors.
+#
+#   day:      1-25
+#   title:    short title for the video
+#   video_id: YouTube video ID
+#   link:     optional URL to longer accompanying notes
+#   notes:    Markdown notes displayed next to the video
+
+- day: 1
+  title: Large CSV imports in Datasette
+  video_id: _M0VqicJWqA
+  link: https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/
+  notes: |-
+    Large CSV imports landed in [Datasette 1.0a46](https://docs.datasette.io/en/latest/changelog.html#a46-2026-12-01). You can now import CSV or TSV files of any size into a Datasette table, or use them to create a new table matching the columns.
+
+    Watch Simon import 26,000 rows of [iNaturalist](https://www.inaturalist.org/) pelican observation data, analyze the data through facets, and demonstrate a new UI for selecting and reordering the columns in a table.
+
+- day: 2
+  title: Datasette Charts
+  video_id: gRBVV3mzfgA
+  link: https://simonwillison.net/2026/Dec/2/datasette-charts/
+  notes: |-
+    [Datasette Charts](https://charts.datasette.io/) is a brand new plugin for Datasette, which suggests charts automatically based on the shape of your data.
+
+    This demo takes iNaturalist sightings of brown pelicans and explores them using maps, line charts, bar charts, calendar heatmaps and box charts.
+
+- day: 3
+  title: Creating tables and data entry in Datasette
+  video_id: i3dfR7xm3iI
+  link: https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/
+  notes: |-
+    Today's video covers creating tables in Datasette, inserting and updating data, altering tables, and setting up foreign key and many-to-many relationships.
+
+    It also shows the new ability to set the "label column" for a table ([added in Datasette 1.0a47](https://docs.datasette.io/en/latest/changelog.html#label-templates-and-setting-a-table-s-label-column)), so that when that table is included in a relationship Datasette knows which columns to use to summarize it.
+- day: 4
+  title: Datasette in WebAssembly using Datasette Lite
+  video_id: NbAp4H3FQms
+  link: https://simonwillison.net/2026/Dec/4/datasette-lite/
+  notes: |-
+    Datasette Lite at [lite.datasette.io](https://lite.datasette.io/) runs the server-side Datasette Python web application entirely in the browser, thanks to WebAssembly and [Pyodide](https://pyodide.org/). This video shows what that can do and why it's useful.
+
+    It also features data from the [2019 Squirrel Census](https://2019.thesquirrelcensus.com/) - here are those squirrels [on a map in Datasette Lite](https://lite.datasette.io/?ref=main&csv=https%3A%2F%2Fraw.githubusercontent.com%2Frfordatascience%2Ftidytuesday%2Fmain%2Fdata%2F2019%2F2019-10-29%2Fnyc_squirrels.csv&install=datasette-maplibre#/data/nyc_squirrels?_facet=primary_fur_color&_facet=highlight_fur_color&_facet=eating#map=12.5/40.78343/-73.96661).

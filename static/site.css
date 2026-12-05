@@ -291,3 +291,370 @@ body.blog-page .content img {
     max-width: 100%;
     height: auto;
 }
+
+/* Advent calendar on the homepage */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+.advent {
+    --advent-navy: #0e0c82;
+    --advent-night: #08074f;
+    --advent-lilac: #8484f4;
+    --advent-frost: #e6e8ff;
+    --advent-pine: #1d6456;
+    --advent-gold: #f2c261;
+    --advent-snow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='18' cy='30' r='1.4' opacity='.5'/%3E%3Ccircle cx='96' cy='12' r='1' opacity='.4'/%3E%3Ccircle cx='170' cy='48' r='1.6' opacity='.35'/%3E%3Ccircle cx='60' cy='104' r='1.1' opacity='.45'/%3E%3Ccircle cx='205' cy='128' r='1.2' opacity='.4'/%3E%3Ccircle cx='128' cy='176' r='1.5' opacity='.35'/%3E%3Ccircle cx='30' cy='190' r='1' opacity='.5'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-width='1.2' stroke-linecap='round' opacity='.22'%3E%3Cg transform='translate(132 84)'%3E%3Cpath d='M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5'/%3E%3Cpath d='M-2.5-6.5 0-4.5 2.5-6.5M-2.5 6.5 0 4.5 2.5 6.5'/%3E%3C/g%3E%3Cg transform='translate(44 150) scale(.7)'%3E%3Cpath d='M0-9V9M-7.8-4.5 7.8 4.5M-7.8 4.5 7.8-4.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    box-sizing: border-box;
+    padding: 1.5em;
+    border-radius: 6px;
+    color: #fff;
+    border: 1px solid #6c6be0;
+    background-color: var(--advent-lilac);
+    background-image:
+        var(--advent-snow),
+        linear-gradient(180deg, #8c8cf6 0%, #7473e8 100%);
+}
+.advent-header {
+    max-width: 46em;
+    margin-bottom: 1.25em;
+}
+.advent h2 {
+    margin: 0 0 0.3em;
+    font-size: 1.9em;
+    line-height: 1.15;
+    color: #fff;
+}
+.advent-intro {
+    margin: 0;
+}
+.advent-intro a:link,
+.advent-intro a:visited,
+.advent-intro a:hover,
+.advent-intro a:focus,
+.advent-intro a:active {
+    color: #fff;
+    text-decoration: underline;
+}
+.advent-stage {
+    background: #fff;
+    color: #111;
+    border-radius: 4px;
+    border-top: 4px solid var(--advent-gold);
+    box-shadow: 0 1px 6px rgba(14, 12, 130, 0.18);
+}
+.advent-day {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+    gap: 1.5em;
+    padding: 1.25em;
+    align-items: start;
+}
+.advent-day[hidden] {
+    display: none;
+}
+.advent-day + .advent-day {
+    border-top: 1px solid #ddd;
+}
+.advent-video lite-youtube {
+    max-width: none;
+    box-shadow: 1px 1px 5px 0 rgba(0, 0, 0, 0.35);
+}
+.advent-notes {
+    font-size: 0.92em;
+    min-width: 0;
+}
+.advent-notes h3 {
+    margin: 0 0 0.5em;
+    font-size: 1.35em;
+    line-height: 1.2;
+    color: var(--advent-navy);
+}
+.advent-day-label {
+    display: inline-block;
+    vertical-align: 0.12em;
+    margin-right: 0.3em;
+    padding: 0.15em 0.6em;
+    border-radius: 1em;
+    background: var(--advent-gold);
+    color: var(--advent-navy);
+    font-size: 0.7em;
+    white-space: nowrap;
+}
+.advent-notes p {
+    margin: 0 0 0.8em;
+}
+.advent-notes pre {
+    background: #f4f4fb;
+    border-left: 3px solid var(--advent-lilac);
+    padding: 0.6em 0.8em;
+    margin: 0 0 0.8em;
+    font-size: 0.9em;
+    white-space: pre-wrap;
+}
+.advent-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em 1.5em;
+    font-weight: bold;
+}
+.advent-doors {
+    list-style: none;
+    margin: 1.25em 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75em;
+}
+.advent-doors li {
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+.door {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    aspect-ratio: 16 / 9;
+    border-radius: 3px;
+    overflow: hidden;
+}
+.door-number {
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+/* Closed doors: a pair of shut doors with a perforated edge */
+.door-closed {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background-color: #2422a3;
+    background-image:
+        linear-gradient(90deg, transparent calc(50% - 1px), rgba(0, 0, 0, 0.28) calc(50% - 1px), rgba(0, 0, 0, 0.28) 50%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.22) calc(50% + 1px), transparent calc(50% + 1px)),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 55%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 1px 3px rgba(14, 12, 130, 0.3);
+    cursor: default;
+}
+.door-closed::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px dashed rgba(255, 255, 255, 0.4);
+    border-radius: 2px;
+    pointer-events: none;
+}
+.door-closed .door-number {
+    position: relative;
+    z-index: 1;
+    min-width: 1.9em;
+    padding: 0.12em 0;
+    text-align: center;
+    font-size: 1.5em;
+    line-height: 1.2;
+    border-radius: 1em;
+    background: inherit;
+    background-color: inherit;
+    background-image: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+/* Open doors show the video behind them */
+.door-open {
+    background-color: var(--advent-night);
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 1px 3px rgba(14, 12, 130, 0.3);
+}
+.door-open::before {
+    /* the door itself, swung open on its hinge */
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 11%;
+    background: linear-gradient(90deg, #3d3bc0, #2422a3);
+    box-shadow: 3px 0 6px rgba(0, 0, 0, 0.45);
+}
+.door-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 7, 79, 0) 35%, rgba(8, 7, 79, 0.88) 100%);
+}
+.door-open .door-number {
+    position: absolute;
+    z-index: 1;
+    top: 0.4em;
+    left: calc(11% + 0.55em);
+    min-width: 1.7em;
+    line-height: 1.7em;
+    text-align: center;
+    border-radius: 1em;
+    color: var(--advent-night);
+    background: var(--advent-gold);
+    font-size: 0.9em;
+}
+.door-open .door-title {
+    position: absolute;
+    z-index: 1;
+    left: calc(11% + 0.5em);
+    right: 0.5em;
+    bottom: 0.4em;
+    color: #fff;
+    font-size: 0.75em;
+    line-height: 1.25;
+    font-weight: bold;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.door-open:hover,
+.door-open:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+.door-open.door-current {
+    outline: 3px solid var(--advent-navy);
+    outline-offset: 2px;
+}
+/* "Open the doors" replay: a cover that shuts over an open door then swings apart */
+.door-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    visibility: hidden;
+}
+.cover-on .door-cover {
+    visibility: visible;
+}
+.door-half {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    box-sizing: border-box;
+    background: linear-gradient(160deg, #3d3bc0, #2422a3 60%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    transition: transform 0.45s ease-in-out;
+}
+.door-half-left {
+    left: 0;
+    transform-origin: left;
+    transform: scaleX(0.22);
+    border-right: 1px solid rgba(0, 0, 0, 0.28);
+}
+.door-half-right {
+    right: 0;
+    transform-origin: right;
+    transform: scaleX(0);
+}
+.is-shut .door-half {
+    transform: scaleX(1);
+}
+.door-cover-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 1.9em;
+    padding: 0.12em 0;
+    text-align: center;
+    font-size: 1.5em;
+    line-height: 1.2;
+    font-weight: bold;
+    color: #fff;
+    border-radius: 1em;
+    background: #2422a3;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.door-cover::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px dashed rgba(255, 255, 255, 0.4);
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.is-shut .door-cover-number,
+.is-shut .door-cover::after {
+    opacity: 1;
+}
+.advent-sparkle {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    background: var(--advent-gold);
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+    opacity: 0;
+    animation: advent-sparkle 0.7s ease-out forwards;
+}
+.advent-sparkle-white {
+    background: #fff;
+}
+@keyframes advent-sparkle {
+    0% { transform: scale(0) rotate(0deg); opacity: 0; }
+    40% { transform: scale(1) rotate(30deg); opacity: 1; }
+    100% { transform: scale(0) rotate(70deg); opacity: 0; }
+}
+.advent-replay-wrap {
+    text-align: center;
+}
+.advent-replay {
+    margin-top: 1.25em;
+    padding: 0.5em 1.2em;
+    -webkit-appearance: none;
+    appearance: none;
+    font: inherit;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 2em;
+    cursor: pointer;
+}
+.advent-replay:hover,
+.advent-replay:focus-visible {
+    color: var(--advent-navy);
+    background: #fff;
+}
+.advent-replay:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+@media (max-width: 720px) {
+    .advent {
+        padding: 1em;
+    }
+    .advent-day {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1em;
+        padding: 1em;
+    }
+    .advent-doors {
+        gap: 0.5em;
+    }
+    .door-open .door-title {
+        display: none;
+    }
+    .door-open .door-number {
+        top: 0.3em;
+        left: calc(11% + 0.3em);
+        font-size: 0.7em;
+    }
+    .door-closed .door-number,
+    .door-cover-number {
+        font-size: 1.1em;
+    }
+    .door-closed::after {
+        inset: 3px;
+    }
+}
