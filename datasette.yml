@@ -106,6 +106,9 @@ plugins:
       - "/content/feed.atom"
       - "/global-power-plants/global-power-plants.json"
       - "/legislators/offices.json"
+      # datasette-charts fetches these with fetch(), which cannot follow the
+      # challenge redirect. The URLs are never linked from HTML.
+      - "/*/-/charts/*"
     cookie_max_age: 86400
   datasette-ip-rate-limit:
     header: Fly-Client-IP
