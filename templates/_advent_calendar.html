@@ -36,6 +36,12 @@
               {% if day.link %}<a href="{{ day.link }}">More notes on this video</a>{% endif %}
             </p>
           </div>
+          {% if loop.previtem or loop.nextitem %}
+          <nav class="advent-nav" aria-label="Other videos">
+            {% if loop.previtem %}<a class="advent-prev" href="#{{ advent_year }}-day-{{ loop.previtem.day }}" data-day="{{ loop.previtem.day }}" title="Day {{ loop.previtem.day }}: {{ loop.previtem.title }}"><span aria-hidden="true">&larr;</span> Previous</a>{% endif %}
+            {% if loop.nextitem %}<a class="advent-next" href="#{{ advent_year }}-day-{{ loop.nextitem.day }}" data-day="{{ loop.nextitem.day }}" title="Day {{ loop.nextitem.day }}: {{ loop.nextitem.title }}">Next <span aria-hidden="true">&rarr;</span></a>{% endif %}
+          </nav>
+          {% endif %}
         </article>
         {% endfor %}
       </div>
@@ -98,7 +104,9 @@
         stage.scrollIntoView({ block: "start" });
         return true;
       }
-      doors.forEach(function (a) {
+      // Doors and the previous/next links all switch the day in place
+      var navLinks = Array.prototype.slice.call(section.querySelectorAll(".advent-nav a"));
+      doors.concat(navLinks).forEach(function (a) {
         a.addEventListener("click", function (ev) {
           ev.preventDefault();
           show(a.dataset.day);

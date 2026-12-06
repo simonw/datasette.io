@@ -402,6 +402,20 @@ body.blog-page .content img {
     gap: 0.3em 1.5em;
     font-weight: bold;
 }
+.advent-nav {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    margin: -0.25em 0 0;
+    padding-top: 0.9em;
+    border-top: 1px solid #e3e3f3;
+    font-size: 0.92em;
+    font-weight: bold;
+}
+.advent-next {
+    margin-left: auto;
+}
 .advent-doors {
     list-style: none;
     margin: 1.25em 0 0;
