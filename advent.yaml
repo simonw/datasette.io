@@ -52,3 +52,15 @@
     Datasette Lite at [lite.datasette.io](https://lite.datasette.io/) runs the server-side Datasette Python web application entirely in the browser, thanks to WebAssembly and [Pyodide](https://pyodide.org/). This video shows what that can do and why it's useful.
 
     It also features data from the [2019 Squirrel Census](https://2019.thesquirrelcensus.com/) - here are those squirrels [on a map in Datasette Lite](https://lite.datasette.io/?ref=main&csv=https%3A%2F%2Fraw.githubusercontent.com%2Frfordatascience%2Ftidytuesday%2Fmain%2Fdata%2F2019%2F2019-10-29%2Fnyc_squirrels.csv&install=datasette-maplibre#/data/nyc_squirrels?_facet=primary_fur_color&_facet=highlight_fur_color&_facet=eating#map=12.5/40.78343/-73.96661).
+
+- year: 2026
+  day: 5
+  title: Datasette Agent - an AI assistant for analyzing data in SQLite
+  video_id: K3cf-0cBg9A
+  link: https://simonwillison.net/2026/Dec/5/datasette-agent/
+  notes: |-
+    A video introduction to [Datasette Agent](https://agent.datasette.io/), the AI assistant for Datasette that can help analyze and explore data held in a SQLite database.
+
+    This demo also shows Datasette Agent's integration with [Datasette Charts](https://charts.datasette.io/), including asking the agent to add annotations to a chart to explain a gap in the visualized data.
+
+    The video was recorded using the [agent.datasette.io](https://agent.datasette.io/) preview instance, which you can sign in to with GitHub (authentication is there purely to discourage abuse) to try out Datasette Agent yourself.
