@@ -42,7 +42,7 @@
     </div></form>
   </header>
   <main>
-{% with advent_year = 2026 %}{% include "_advent_calendar.html" %}{% endwith %}
+{% with advent_year = 2026, advent_autoplay = true %}{% include "_advent_calendar.html" %}{% endwith %}
     <div style="clear: both; padding-top: 2em;" class="two-col-wrapper">
       <div class="two-col-column">
         <h2>Latest news and <a href="/blog/">blog</a> <a style="text-decoration: none; padding: 0 0.3em" href="/content/feed.atom" title="Atom feed"><svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" viewBox="0 0 256 256">

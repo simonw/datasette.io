@@ -1,4 +1,5 @@
-    {# Calendar for one year. Include with advent_year set, optionally advent_heading.
+    {# Calendar for one year. Include with advent_year set, optionally advent_heading,
+       and advent_autoplay to play the door animation when the doors scroll into view.
        One row per day, 1-25; "open" days are the ones in the advent table (built from advent.yaml).
        The section id is the year and each day is YEAR-day-N, so #2026 and #2026-day-1 links work. #}
     {% set days = sql("""
@@ -114,9 +115,10 @@
           stage.scrollIntoView({ block: "nearest" });
         });
       });
-      // Door animation: the open doors start shut and swing open in order, with
-      // sparkles, half a second after the first row scrolls into view. It plays once;
-      // the "Open the doors" button replays it. Skipped for reduced motion.
+      // Door animation: the "Open the doors" button shuts the open doors, then
+      // swings them open in order with sparkles. With advent_autoplay the doors
+      // start shut and it plays once, half a second after the first row scrolls
+      // into view. Skipped for reduced motion.
       var replay = section.querySelector(".advent-replay");
       function sparkle(li) {
         for (var i = 0; i < 7; i++) {
@@ -163,6 +165,7 @@
             });
           });
         });
+        {% if advent_autoplay %}
         if ("IntersectionObserver" in window) {
           // Shut before first paint, so the doors are never seen closing
           shut();
@@ -175,6 +178,7 @@
           }, { threshold: 0.6 });
           observer.observe(doors[0]);
         }
+        {% endif %}
       }
       window.addEventListener("hashchange", showFromHash);
       if (!showFromHash()) { show(days[days.length - 1].dataset.day); }
