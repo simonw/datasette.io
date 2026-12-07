@@ -114,7 +114,9 @@
           stage.scrollIntoView({ block: "nearest" });
         });
       });
-      // "Open the doors": shut every open door, then swing them open in order
+      // Door animation: the open doors start shut and swing open in order, with
+      // sparkles, half a second after the first row scrolls into view. It plays once;
+      // the "Open the doors" button replays it. Skipped for reduced motion.
       var replay = section.querySelector(".advent-replay");
       function sparkle(li) {
         for (var i = 0; i < 7; i++) {
@@ -129,28 +131,50 @@
           li.appendChild(s);
         }
       }
-      if (replay && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var running = false;
+      function shut() {
+        doors.forEach(function (a) { a.classList.add("cover-on", "is-shut"); });
+      }
+      function openInOrder(delay) {
+        var gap = Math.min(450, 4500 / doors.length);
+        doors.forEach(function (a, i) {
+          setTimeout(function () {
+            a.classList.remove("is-shut");
+            sparkle(a.parentNode);
+            setTimeout(function () { a.classList.remove("cover-on"); }, 500);
+            if (i === doors.length - 1) {
+              setTimeout(function () { running = false; replay.disabled = false; }, 600);
+            }
+          }, delay + i * gap);
+        });
+      }
+      if (replay && doors.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         replay.hidden = false;
         replay.addEventListener("click", function () {
+          if (running) { return; }
+          running = true;
           replay.disabled = true;
-          var gap = Math.min(450, 4500 / doors.length);
+          // Show the covers first so the halves animate shut, then open them
           doors.forEach(function (a) { a.classList.add("cover-on"); });
           requestAnimationFrame(function () {
             requestAnimationFrame(function () {
-              doors.forEach(function (a) { a.classList.add("is-shut"); });
+              shut();
+              openInOrder(1000);
             });
           });
-          doors.forEach(function (a, i) {
-            setTimeout(function () {
-              a.classList.remove("is-shut");
-              sparkle(a.parentNode);
-              setTimeout(function () { a.classList.remove("cover-on"); }, 500);
-              if (i === doors.length - 1) {
-                setTimeout(function () { replay.disabled = false; }, 600);
-              }
-            }, 1000 + i * gap);
-          });
         });
+        if ("IntersectionObserver" in window) {
+          // Shut before first paint, so the doors are never seen closing
+          shut();
+          running = true;
+          replay.disabled = true;
+          var observer = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (entry) { return entry.isIntersecting; })) { return; }
+            observer.disconnect();
+            openInOrder(500);
+          }, { threshold: 0.6 });
+          observer.observe(doors[0]);
+        }
       }
       window.addEventListener("hashchange", showFromHash);
       if (!showFromHash()) { show(days[days.length - 1].dataset.day); }
