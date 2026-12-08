@@ -76,3 +76,23 @@
     This video demo uses Datasette Apps to build a custom dashboard app against iNaturalist pelican sightings data.
 
     Read more about the plugin in the [datasette-apps README](https://github.com/datasette/datasette-apps).
+
+- year: 2026
+  day: 7
+  title: The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette
+  video_id: Sseapp4W3yk
+  link: https://simonwillison.net/2026/Dec/7/llm/
+  notes: |-
+    The advent calendar covers other projects in the wider Datasette ecosystem, so today's video is about [LLM](https://llm.datasette.io/).
+
+    It demonstrates the two biggest features to land in LLM this year, both [from LLM 0.32 in August](https://llm.datasette.io/en/stable/changelog.html#openai-responses-api-and-reasoning).
+
+    The first is reasoning support: LLM can now display reasoning tokens from models as grey text on standard error, and those get logged and made available via the Python API as well.
+
+    The second is the [llm openai endpoint](https://llm.datasette.io/en/stable/other-models.html#run-against-an-endpoint-without-configuring-it) command, which can be used to run prompts against any OpenAI-compatible API endpoint in a single command. Thanks to `uvx` you don't even need to install LLM first. Here's the command from the video, which has Qwen 4 35B-A3B running locally via `llama-server` describe [a photograph](https://static.simonwillison.net/static/2026/pelicans.jpg) of some pelicans:
+
+        uvx llm openai endpoint http://localhost:8080/v1 \
+          --model Qwen4-35B-A3B \
+          'describe this photo' -a pelicans.jpg --responses
+
+    The video also includes a demo of a new feature in [datasette-llm](https://github.com/datasette/datasette-llm): an interface for managing which models are available within LLM for which purposes.
