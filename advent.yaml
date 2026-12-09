@@ -96,3 +96,13 @@
           'describe this photo' -a pelicans.jpg --responses
 
     The video also includes a demo of a new feature in [datasette-llm](https://github.com/datasette/datasette-llm): an interface for managing which models are available within LLM for which purposes.
+
+- year: 2026
+  day: 8
+  title: The Datasette JSON API
+  video_id: bCYrY5N1Rzo
+  link: https://simonwillison.net/2026/Dec/8/the-datasette-json-api/
+  notes: |-
+    A video introduction to the [Datasette 1.0 alpha JSON API](https://docs.datasette.io/en/latest/json_api.html), for both reading and modifying data.
+
+    Data modifications require API keys, so the video demonstrates the new interface for creating an API key that can take action on your behalf using all or a subset of your account's permissions.
