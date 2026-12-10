@@ -106,3 +106,15 @@
     A video introduction to the [Datasette 1.0 alpha JSON API](https://docs.datasette.io/en/latest/json_api.html), for both reading and modifying data.
 
     Data modifications require API keys, so the video demonstrates the new interface for creating an API key that can take action on your behalf using all or a subset of your account's permissions.
+
+- year: 2026
+  day: 9
+  title: Running local LLMs like Qwen inside Datasette to analyze data and build custom apps
+  video_id: _cUd4W6HMXI
+  link: https://simonwillison.net/2026/Dec/9/running-local-llms/
+  notes: |-
+    [datasette-llama-server](https://github.com/datasette/datasette-llama-server) is a brand new plugin for Datasette that uses a `llama-server` subprocess (from [llama.cpp](https://github.com/ggml-org/llama.cpp)) to serve local models that can then be prompted through [Datasette Agent](https://agent.datasette.io/).
+
+    The video demonstrates the new plugin running both [Qwen 3.5 4B](https://huggingface.co/Qwen/Qwen3.5-4B) (2.7 GB) and [Qwen 4 35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (58.8 GB) to explore data in Datasette, answer questions, and even build a custom dashboard using [Datasette Apps](https://github.com/datasette/datasette-apps).
+
+    Since these are local models, all of this can run entirely offline once the models themselves have been installed.
