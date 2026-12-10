@@ -118,3 +118,13 @@
     The video demonstrates the new plugin running both [Qwen 3.5 4B](https://huggingface.co/Qwen/Qwen3.5-4B) (2.7 GB) and [Qwen 4 35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (58.8 GB) to explore data in Datasette, answer questions, and even build a custom dashboard using [Datasette Apps](https://github.com/datasette/datasette-apps).
 
     Since these are local models, all of this can run entirely offline once the models themselves have been installed.
+
+- year: 2026
+  day: 10
+  title: sqlite-utils migrations, for repeatably applying schema changes to a SQLite database
+  video_id: cHWTj4e5B2Q
+  link: https://simonwillison.net/2026/Dec/10/sqlite-utils-migrations/
+  notes: |-
+    Database migrations were added to [sqlite-utils in version 4](https://sqlite-utils.datasette.io/en/stable/changelog.html#v4-0) in July, and [version 4.3](https://sqlite-utils.datasette.io/en/stable/changelog.html#v4-3) extends them with CLI commands for creating new migrations.
+
+    The video shows how you can use the CLI tool to create and modify tables, recording those changes in a Python migrations file that can then be applied to other copies of the same database.
