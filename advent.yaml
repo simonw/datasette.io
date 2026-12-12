@@ -128,3 +128,15 @@
     Database migrations were added to [sqlite-utils in version 4](https://sqlite-utils.datasette.io/en/stable/changelog.html#v4-0) in July, and [version 4.3](https://sqlite-utils.datasette.io/en/stable/changelog.html#v4-3) extends them with CLI commands for creating new migrations.
 
     The video shows how you can use the CLI tool to create and modify tables, recording those changes in a Python migrations file that can then be applied to other copies of the same database.
+
+- year: 2026
+  day: 11
+  title: Adding GraphQL support to Datasette, and assembling queries with Datasette Agent
+  video_id: 3t8vW4eu6eM
+  link: https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/
+  notes: |-
+    The [datasette-graphql](https://github.com/simonw/datasette-graphql) plugin adds a GraphQL endpoint to Datasette, so you can run GraphQL queries against your data in SQLite.
+
+    The [latest release](https://github.com/simonw/datasette-graphql/releases/tag/3.2a0) of that plugin adds support for [Datasette Agent](https://agent.datasette.io/), so you can get AI assistance constructing your GraphQL queries.
+
+    This video demonstrates `datasette-graphql` and Datasette Agent in action, including a moment where the new GPT-6.3 Astra comes up with a creative workaround for some mistakenly denormalized pelican data.
