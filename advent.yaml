@@ -140,3 +140,15 @@
     The [latest release](https://github.com/simonw/datasette-graphql/releases/tag/3.2a0) of that plugin adds support for [Datasette Agent](https://agent.datasette.io/), so you can get AI assistance constructing your GraphQL queries.
 
     This video demonstrates `datasette-graphql` and Datasette Agent in action, including a moment where the new GPT-6.3 Astra comes up with a creative workaround for some mistakenly denormalized pelican data.
+
+- year: 2026
+  day: 12
+  title: Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions
+  video_id: f6HoRQdFVXw
+  link: https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/
+  notes: |-
+    This video introduces the brand new [datasette-auth-atproto](https://github.com/datasette/datasette-auth-atproto) plugin for Datasette, which adds the ability to "Sign in with Bluesky", or any other AT Protocol identity, to your Datasette instance.
+
+    Unlike [datasette-auth-github](https://github.com/simonw/datasette-auth-github), this plugin does not require you to first configure an OAuth provider with a third party service. Install the plugin and it will start working straight away.
+
+    Here's the [full documentation](https://docs.datasette.io/en/latest/authentication.html) on Datasette's approach to authentication and permissions.
