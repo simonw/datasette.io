@@ -23,7 +23,9 @@ function test_path_contains {
 test_path "/"
 test_path_contains "/" "Datasette Advent"
 test_path_contains "/advent" "2026-day-1"
-test_path "/videos"
+test_path_contains "/advent" 'href="/videos/day-1-csv-imports"'
+test_path_contains "/videos/day-1-csv-imports" "/static/videos/day-1-csv-imports/frame-"
+test_path_contains "/videos" 'href="/videos/day-1-csv-imports"'
 test_path "/for"
 test_path "/for/exploratory-analysis"
 test_path "/plugins"
@@ -40,6 +42,7 @@ test_path "/-/beta"
 test_path "/robots.txt"
 test_path "/sitemap.xml"
 test_path_contains "/sitemap.xml" "https://datasette.io/blog/2026/new-blog/"
+test_path_contains "/sitemap.xml" "https://datasette.io/videos/day-1-csv-imports<"
 test_path_contains "/sitemap.xml" "https://datasette.io/videos<"
 test_path "/content/feed.atom"
 test_path "/-/beta?q=datasette"
