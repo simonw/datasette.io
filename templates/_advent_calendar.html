@@ -1,7 +1,8 @@
     {# Calendar for one year. Include with advent_year set, optionally advent_heading,
        and advent_autoplay to play the door animation when the doors scroll into view.
        One row per day, 1-25; "open" days are the ones in the advent table (built from advent.yaml).
-       The section id is the year and each day is YEAR-day-N, so #2026 and #2026-day-1 links work. #}
+       The section id is the year and each day is YEAR-day-N, so #2026 and #2026-day-1 links work.
+       Set advent_transcripts to link each day to its transcript page (videos/*.md), if it has one. #}
     {% set days = sql("""
     with recursive calendar(day) as (
       select 1 union all select day + 1 from calendar where day < 25
@@ -12,7 +13,8 @@
       advent.title,
       advent.video_id,
       advent.link,
-      advent.notes
+      advent.notes,
+      (select path from videos where videos.video_id = advent.video_id) as transcript_path
     from calendar
       left join advent on advent.day = calendar.day and advent.year = :year
     order by calendar.day
@@ -35,6 +37,7 @@
             <p class="advent-links">
               <a href="https://www.youtube.com/watch?v={{ day.video_id }}">Watch on YouTube</a>
               {% if day.link %}<a href="{{ day.link }}">More notes on this video</a>{% endif %}
+              {% if advent_transcripts and day.transcript_path %}<a href="{{ day.transcript_path }}">Transcript</a>{% endif %}
             </p>
           </div>
           {% if loop.previtem or loop.nextitem %}

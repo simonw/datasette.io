@@ -228,6 +228,28 @@ content.db:
         display: |-
             <h3>Blog: <a href="{{ key }}">{{ title }}</a></h3>
             <p>{{ display.summary }}</p>
+    videos:
+        sql: |-
+            select
+              path as key,
+              title,
+              body as search_1,
+              null as timestamp,
+              1 as is_public
+            from
+              videos
+        display_sql: |-
+            select
+              highlight(
+                body, :q
+              ) as snippet
+            from
+              videos
+            where
+              videos.path = :key
+        display: |-
+            <h3>Video: <a href="{{ key }}">{{ title }}</a></h3>
+            <p>{{ display.snippet|safe }}</p>
     tutorials:
         sql: |-
             select

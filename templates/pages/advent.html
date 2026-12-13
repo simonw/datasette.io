@@ -17,5 +17,5 @@
 {% block content %}
 <h1 class="visually-hidden">Datasette Advent</h1>
 {# One calendar per year, newest first. Link to a year with #2026 or a day with #2026-day-1 #}
-{% with advent_year = 2026, advent_heading = "Datasette Advent 2026" %}{% include "_advent_calendar.html" %}{% endwith %}
+{% with advent_year = 2026, advent_heading = "Datasette Advent 2026", advent_transcripts = true %}{% include "_advent_calendar.html" %}{% endwith %}
 {% endblock %}

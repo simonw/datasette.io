@@ -1,0 +1,75 @@
+{% extends "page_base.html" %}
+
+{% block title %}Datasette videos{% endblock %}
+
+{% block extra_head %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@datasetteproj">
+<meta property="og:url" content="https://datasette.io/videos">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Datasette videos">
+<meta property="og:description" content="Videos demonstrating Datasette features, each with a transcript and frames from the video.">
+<meta property="og:image" content="https://datasette.io/static/datasette-card.png">
+<style>
+.video-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.video-list li {
+    display: flex;
+    gap: 1em;
+    align-items: flex-start;
+    padding: 0.9em 0;
+    border-top: 1px solid #e3e3ea;
+}
+.video-list img {
+    width: 9em;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid #d5d5de;
+    border-radius: 4px;
+    flex: none;
+}
+.video-list .video-label {
+    display: block;
+    color: #5a5a6a;
+    font-size: 0.8em;
+}
+.video-list a {
+    font-weight: bold;
+}
+@media (max-width: 480px) {
+    .video-list img {
+        width: 6em;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>Datasette videos</h1>
+
+{# Advent videos first, newest year first and in day order, then any other videos by title #}
+<ul class="video-list">
+{% for video in sql("""
+select
+    videos.path, videos.title, videos.video_id, videos.duration,
+    advent.year, advent.day
+from
+    videos
+    left join advent on advent.video_id = videos.video_id
+order by
+    advent.year is null, advent.year desc, advent.day, videos.title
+""", database="content") %}
+  <li>
+    <a href="{{ video.path }}" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/{{ video.video_id }}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"></a>
+    <div>
+      <span class="video-label">{% if video.day %}Datasette Advent {{ video.year }}, day {{ video.day }}{% if video.duration %} &middot; {% endif %}{% endif %}{{ video.duration or "" }}</span>
+      <a href="{{ video.path }}">{{ video.title }}</a>
+    </div>
+  </li>
+{% endfor %}
+</ul>
+{% endblock %}

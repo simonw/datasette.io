@@ -1,0 +1,164 @@
+{% extends "page_base.html" %}
+
+{# One page per markdown file in videos/, loaded into the videos table by build_videos.py.
+   The day, year and blog link come from the advent table, matched on video_id. #}
+{% set videos = sql("""
+select
+    videos.path, videos.title, videos.video_id, videos.duration, videos.html,
+    advent.year, advent.day, advent.link
+from
+    videos
+    left join advent on advent.video_id = videos.video_id
+where
+    videos.slug = :slug
+""", {"slug": slug}, database="content") %}
+{% set video = videos[0] if videos else raise_404("Video not found") %}
+
+{% block title %}{{ video.title }} - video transcript{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="/static/lite-yt-embed.css" />
+<script src="/static/lite-yt-embed.js"></script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@datasetteproj">
+<meta property="og:url" content="https://datasette.io{{ video.path }}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ video.title }}">
+<meta property="og:description" content="Transcript of a Datasette video, with frames from the video.">
+<meta property="og:image" content="https://i.ytimg.com/vi/{{ video.video_id }}/maxresdefault.jpg">
+<style>
+.video-meta {
+    color: #5a5a6a;
+    font-size: 0.9em;
+}
+.video-embed {
+    margin: 1.5em 0 2em;
+}
+.video-embed {
+    /* Keeps its space when the player inside it is floating */
+    aspect-ratio: 16 / 9;
+}
+.video-embed lite-youtube {
+    max-width: none;
+}
+/* A timestamp clicked further down the page plays the video in the corner */
+.video-player-floating {
+    position: fixed;
+    right: 1em;
+    bottom: 1em;
+    width: min(26em, calc(100vw - 2em));
+    z-index: 100;
+    background: #000;
+    border-radius: 4px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+.video-player-close {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    margin-bottom: 0.3em;
+    padding: 0.3em 0.7em;
+    border: none;
+    border-radius: 4px;
+    background: #1b1b22;
+    color: #fff;
+    font: inherit;
+    font-size: 0.8em;
+    cursor: pointer;
+}
+/* A frame is an image followed by its caption in the same paragraph:
+   ![alt text](/static/videos/...jpg)
+   *[0:20](https://www.youtube.com/watch?v=...&t=20s) Caption*  */
+.video-transcript p > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-top: 1.6em;
+    border: 1px solid #d5d5de;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.video-transcript p > img + em {
+    display: block;
+    font-style: normal;
+    font-size: 0.8em;
+    color: #5a5a6a;
+    margin: 0.4em 0 1.8em;
+}
+.video-transcript code {
+    white-space: nowrap;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<h1>{{ video.title }}</h1>
+
+<p class="video-meta">Transcript of <a href="https://www.youtube.com/watch?v={{ video.video_id }}">this video</a>{% if video.duration %} ({{ video.duration }}){% endif %}{% if video.day %}, day {{ video.day }} of <a href="/advent#{{ video.year }}-day-{{ video.day }}">Datasette Advent {{ video.year }}</a>{% endif %}.{% if video.link %} See also <a href="{{ video.link }}">more notes on this video</a>.{% endif %}</p>
+
+<div class="video-embed no-search">
+  <div class="video-player">
+    <button type="button" class="video-player-close" hidden>Close video</button>
+    <lite-youtube videoid="{{ video.video_id }}" playlabel="Play: {{ video.title }}" params="enablejsapi=1"></lite-youtube>
+  </div>
+</div>
+
+<div class="video-transcript">
+{{ video.html.replace('<img ', '<img loading="lazy" ')|safe }}
+</div>
+
+<p>{% if video.day %}<a href="/advent#{{ video.year }}-day-{{ video.day }}">More videos from Datasette Advent {{ video.year }}</a> &middot; {% endif %}<a href="/videos">All video transcripts</a></p>
+<script>
+(function () {
+  // Timestamp links under each frame play the video on this page from that point.
+  // Without JavaScript, or with a modified click, they open YouTube as plain links.
+  var embed = document.querySelector(".video-embed");
+  var player = embed.querySelector(".video-player");
+  var close = embed.querySelector(".video-player-close");
+  var yt = embed.querySelector("lite-youtube");
+  var origin = "https://www.youtube-nocookie.com";
+  function command(func, args) {
+    var iframe = yt.querySelector("iframe");
+    if (iframe) {
+      iframe.contentWindow.postMessage(JSON.stringify({event: "command", func: func, args: args || []}), origin);
+    }
+  }
+  function setFloating(on) {
+    player.classList.toggle("video-player-floating", on);
+    close.hidden = !on;
+  }
+  function playFrom(seconds) {
+    var rect = embed.getBoundingClientRect();
+    var visible = rect.bottom > 80 && rect.top < window.innerHeight - 80;
+    if (!visible) { setFloating(true); }
+    if (yt.classList.contains("lyt-activated")) {
+      command("seekTo", [seconds, true]);
+      command("playVideo");
+    } else {
+      // lite-youtube reads params when it swaps in the real player
+      yt.setAttribute("params", "enablejsapi=1&start=" + seconds);
+      yt.click();
+    }
+  }
+  document.querySelector(".video-transcript").addEventListener("click", function (ev) {
+    var link = ev.target.closest("a[href*='youtube.com/watch']");
+    if (!link || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) { return; }
+    var match = /[?&]t=(\d+)s?/.exec(link.getAttribute("href"));
+    if (!match) { return; }
+    ev.preventDefault();
+    playFrom(parseInt(match[1], 10));
+  });
+  close.addEventListener("click", function () {
+    command("pauseVideo");
+    setFloating(false);
+  });
+  // Back at the top of the page the player returns to its place
+  window.addEventListener("scroll", function () {
+    if (player.classList.contains("video-player-floating") && embed.getBoundingClientRect().bottom > 80) {
+      setFloating(false);
+    }
+  }, {passive: true});
+})();
+</script>
+{% endblock %}
