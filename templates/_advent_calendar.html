@@ -12,7 +12,6 @@
       advent.video_id is not null as open,
       advent.title,
       advent.video_id,
-      advent.link,
       advent.notes,
       (select path from videos where videos.video_id = advent.video_id) as transcript_path
     from calendar
@@ -36,8 +35,7 @@
             {{ render_markdown(day.notes) }}
             <p class="advent-links">
               <a href="https://www.youtube.com/watch?v={{ day.video_id }}">Watch on YouTube</a>
-              {% if day.link %}<a href="{{ day.link }}">More notes on this video</a>{% endif %}
-              {% if advent_transcripts and day.transcript_path %}<a href="{{ day.transcript_path }}">Transcript</a>{% endif %}
+              {% if advent_transcripts and day.transcript_path %}<a href="{{ day.transcript_path }}">Illustrated transcript</a>{% endif %}
             </p>
           </div>
           {% if loop.previtem or loop.nextitem %}

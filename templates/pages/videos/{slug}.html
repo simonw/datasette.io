@@ -1,11 +1,11 @@
 {% extends "page_base.html" %}
 
 {# One page per markdown file in videos/, loaded into the videos table by build_videos.py.
-   The day, year and blog link come from the advent table, matched on video_id. #}
+   The day and year come from the advent table, matched on video_id. #}
 {% set videos = sql("""
 select
     videos.path, videos.title, videos.video_id, videos.duration, videos.html,
-    advent.year, advent.day, advent.link
+    advent.year, advent.day
 from
     videos
     left join advent on advent.video_id = videos.video_id
@@ -95,7 +95,7 @@ where
 {% block content %}
 <h1>{{ video.title }}</h1>
 
-<p class="video-meta">Transcript of <a href="https://www.youtube.com/watch?v={{ video.video_id }}">this video</a>{% if video.duration %} ({{ video.duration }}){% endif %}{% if video.day %}, day {{ video.day }} of <a href="/advent#{{ video.year }}-day-{{ video.day }}">Datasette Advent {{ video.year }}</a>{% endif %}.{% if video.link %} See also <a href="{{ video.link }}">more notes on this video</a>.{% endif %}</p>
+<p class="video-meta">Transcript of <a href="https://www.youtube.com/watch?v={{ video.video_id }}">this video</a>{% if video.duration %} ({{ video.duration }}){% endif %}{% if video.day %}, day {{ video.day }} of <a href="/advent#{{ video.year }}-day-{{ video.day }}">Datasette Advent {{ video.year }}</a>{% endif %}.</p>
 
 <div class="video-embed no-search">
   <div class="video-player">
