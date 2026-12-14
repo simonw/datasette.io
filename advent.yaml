@@ -152,3 +152,13 @@
     Unlike [datasette-auth-github](https://github.com/simonw/datasette-auth-github), this plugin does not require you to first configure an OAuth provider with a third party service. Install the plugin and it will start working straight away.
 
     Here's the [full documentation](https://docs.datasette.io/en/latest/authentication.html) on Datasette's approach to authentication and permissions.
+
+- year: 2026
+  day: 13
+  title: shot-scraper video, to help agents make videos of their work
+  video_id: jvSoHC_Phfg
+  link: https://simonwillison.net/2026/Dec/13/shot-scraper-video/
+  notes: |-
+    Earlier this year I added the `shot-scraper video` command to my [shot-scraper](https://shot-scraper.datasette.io/) CLI tool for taking screenshots and interacting with web pages from the terminal.
+
+    [shot-scraper video](https://shot-scraper.datasette.io/en/stable/video.html) uses a YAML format to describe a sequence of actions to be taken against a website while recording a video. The format is designed to be easy for agents to write, after first reading the `shot-scraper video --help` output to learn the syntax.
