@@ -494,3 +494,7 @@
 - repo: datasette/datasette-checkbox
   tags:
   - UI
+- repo: Mattbusel/llm-prices
+  tags:
+  - SQL Functions
+  - AI
