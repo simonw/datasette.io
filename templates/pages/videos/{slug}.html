@@ -27,6 +27,10 @@ where
 <meta property="og:description" content="Transcript of a Datasette video, with frames from the video.">
 <meta property="og:image" content="https://i.ytimg.com/vi/{{ video.video_id }}/maxresdefault.jpg">
 <style>
+.video-title {
+    line-height: 1.15;
+    margin-bottom: 0.4em;
+}
 .video-meta {
     color: #5a5a6a;
     font-size: 0.9em;
@@ -93,7 +97,7 @@ where
 {% endblock %}
 
 {% block content %}
-<h1>{{ video.title }}</h1>
+<h1 class="video-title">{{ video.title }}</h1>
 
 <p class="video-meta">Transcript of <a href="https://www.youtube.com/watch?v={{ video.video_id }}">this video</a>{% if video.duration %} ({{ video.duration }}){% endif %}{% if video.day %}, day {{ video.day }} of <a href="/advent#{{ video.year }}-day-{{ video.day }}">Datasette Advent {{ video.year }}</a>{% endif %}.</p>
 
