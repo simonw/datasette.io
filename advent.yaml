@@ -162,3 +162,13 @@
     Earlier this year I added the `shot-scraper video` command to my [shot-scraper](https://shot-scraper.datasette.io/) CLI tool for taking screenshots and interacting with web pages from the terminal.
 
     [shot-scraper video](https://shot-scraper.datasette.io/en/stable/video.html) uses a YAML format to describe a sequence of actions to be taken against a website while recording a video. The format is designed to be easy for agents to write, after first reading the `shot-scraper video --help` output to learn the syntax.
+
+- year: 2026
+  day: 14
+  title: Refactoring tables in Datasette with "extract columns"
+  video_id: Dp9qQLwf_u8
+  link: https://simonwillison.net/2026/Dec/14/refactoring-tables/
+  notes: |-
+    Today's demo is a feature that I just landed but have not yet released in an alpha - "extract columns" ([PR here](https://github.com/simonw/datasette/pull/3225)), which adds a UI to Datasette for refactoring a denormalized table by extracting one or several columns into a separate foreign key relationship table.
+
+    I'm evolving Datasette to add more features for cleaning data. This one is a UI over the [sqlite-utils extract](https://sqlite-utils.datasette.io/en/stable/python-api.html#extracting-columns-into-a-separate-table) mechanism, which is becoming a bit of a trend for Datasette features.
