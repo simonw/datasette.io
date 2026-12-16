@@ -172,3 +172,15 @@
     Today's demo is a feature that I just landed but have not yet released in an alpha - "extract columns" ([PR here](https://github.com/simonw/datasette/pull/3225)), which adds a UI to Datasette for refactoring a denormalized table by extracting one or several columns into a separate foreign key relationship table.
 
     I'm evolving Datasette to add more features for cleaning data. This one is a UI over the [sqlite-utils extract](https://sqlite-utils.datasette.io/en/stable/python-api.html#extracting-columns-into-a-separate-table) mechanism, which is becoming a bit of a trend for Datasette features.
+
+- year: 2026
+  day: 15
+  title: Using Fly Sprites as a sandboxed code execution environment for Datasette Agent
+  video_id: qYDOK5alwy8
+  link: https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/
+  notes: |-
+    [Fly.io](https://fly.io/) released [Sprites 2.0](https://fly.io/blog/sprites-2/) today - the upgraded version of their Sprites sandboxing product, which I first wrote about [back in January](https://simonwillison.net/2026/Jan/9/sprites-dev/).
+
+    I've been looking for ways to add sandboxed code execution to [Datasette Agent](https://agent.datasette.io/), to support things like importing arbitrary data and running data cleanup operations that can't be expressed using just SQL queries.
+
+    Today's video is a demo of the brand new [datasette-agent-sandbox-sprites](https://github.com/datasette/datasette-agent-sandbox-sprites) plugin, the first backend for my planned general [datasette-agent-sandbox](https://github.com/datasette/datasette-agent-sandbox) abstraction.
