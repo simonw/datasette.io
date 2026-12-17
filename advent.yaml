@@ -194,3 +194,14 @@
     [Datasette Enrichments](https://enrichments.datasette.io/) provides a way to apply row-by-row transformations to a table, for things like [geocoding](https://datasette.io/plugins/datasette-enrichments-opencage) or extracting data using [regular expressions](https://datasette.io/plugins/datasette-enrichments-re2).
 
     The [latest release](https://github.com/datasette/datasette-enrichments/releases/tag/0.7a0) adds support for [Datasette Agent](https://agent.datasette.io/), so your agent can now suggest and configure enrichments for you to run against your data.
+
+- year: 2026
+  day: 17
+  title: Datasette Paper, collaborative markdown documents inside of Datasette
+  video_id: tebWPfpDiNA
+  notes: |-
+    Today's video is by [Alex Garcia](https://github.com/asg017), who built [Datasette Paper](https://github.com/datasette/datasette-paper) - a plugin for writing and sharing collaborative Markdown documents inside Datasette.
+
+    Watch Alex track down three earthquakes felt over the years in Los Angeles, embed the matching tables and SQL queries directly in a document, then add interactive maps using [a custom plugin](https://gist.github.com/asg017/e1e9f2bd7ba57e8d246fa73dbf805db0) written by a coding agent.
+
+    Datasette Paper is an early alpha. Bug reports are welcome [on GitHub](https://github.com/datasette/datasette-paper/issues), or join the conversation [on Discord](https://datasette.io/discord).
