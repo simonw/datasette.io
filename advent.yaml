@@ -184,3 +184,13 @@
     I've been looking for ways to add sandboxed code execution to [Datasette Agent](https://agent.datasette.io/), to support things like importing arbitrary data and running data cleanup operations that can't be expressed using just SQL queries.
 
     Today's video is a demo of the brand new [datasette-agent-sandbox-sprites](https://github.com/datasette/datasette-agent-sandbox-sprites) plugin, the first backend for my planned general [datasette-agent-sandbox](https://github.com/datasette/datasette-agent-sandbox) abstraction.
+
+- year: 2026
+  day: 16
+  title: Datasette Enrichments
+  video_id: WpLscCvXOCg
+  link: https://simonwillison.net/2026/Dec/16/datasette-enrichments/
+  notes: |-
+    [Datasette Enrichments](https://enrichments.datasette.io/) provides a way to apply row-by-row transformations to a table, for things like [geocoding](https://datasette.io/plugins/datasette-enrichments-opencage) or extracting data using [regular expressions](https://datasette.io/plugins/datasette-enrichments-re2).
+
+    The [latest release](https://github.com/datasette/datasette-enrichments/releases/tag/0.7a0) adds support for [Datasette Agent](https://agent.datasette.io/), so your agent can now suggest and configure enrichments for you to run against your data.
