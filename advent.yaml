@@ -205,3 +205,16 @@
     Watch Alex track down three earthquakes felt over the years in Los Angeles, embed the matching tables and SQL queries directly in a document, then add interactive maps using [a custom plugin](https://gist.github.com/asg017/e1e9f2bd7ba57e8d246fa73dbf805db0) written by a coding agent.
 
     Datasette Paper is an early alpha. Bug reports are welcome [on GitHub](https://github.com/datasette/datasette-paper/issues), or join the conversation [on Discord](https://datasette.io/discord).
+
+- year: 2026
+  day: 18
+  title: Search open data portals and import data into Datasette
+  video_id: oFLKMW2BvLA
+  link: https://simonwillison.net/2026/Dec/18/search-open-data-portals/
+  notes: |-
+    Two new plugins for Datasette Advent today:
+
+    - [datasette-import-from-url](https://github.com/datasette/datasette-import-from-url) provides a UI for pasting in a URL to CSV, TSV, and JSON data to import into a table
+    - [datasette-open-data-search](https://github.com/datasette/datasette-open-data-search) searches [Socrata](https://en.wikipedia.org/wiki/Socrata) government open data portals for URLs to data, then pre-populates the import-from-url form to kick off those imports.
+
+    You can try them out [directly in Datasette Lite](https://lite.datasette.io/?install=datasette-open-data-search&root=1&data=1#/-/open-data) in your browser.
