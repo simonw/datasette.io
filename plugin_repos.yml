@@ -494,3 +494,7 @@
 - repo: datasette/datasette-checkbox
   tags:
   - UI
+- repo: Desearch-ai/datasette-desearch
+  tags:
+  - Search
+  - Data Import
