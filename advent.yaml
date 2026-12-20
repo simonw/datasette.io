@@ -223,9 +223,22 @@
   day: 19
   title: How datasette.io (and the Datasette advent calendar) are built on top of Datasette
   video_id: g3VUzwIihqU
+  link: https://simonwillison.net/2026/Dec/19/datasette-io/
   notes: |-
     This website - including the advent calendar you are looking at right now - is [itself an instance of Datasette](https://datasette.io/-/), built using the [Baked Data architectural pattern](https://simonwillison.net/2021/Jul/28/baked-data/).
 
     Today's video is a tour of how it works: the YAML and Markdown files that are loaded into SQLite by GitHub Actions, the custom templates that run SQL queries to render each page, and how Claude Code builds the illustrated transcripts that accompany each of these videos.
 
     All of the code is in [simonw/datasette.io](https://github.com/simonw/datasette.io) on GitHub.
+
+- year: 2026
+  day: 20
+  title: The <datasette-lite> Web Component
+  video_id: -UymVrp2UnA
+  link: https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/
+  notes: |-
+    [Datasette Lite](https://lite.datasette.io/) runs Datasette entirely in your web browser using Pyodide and WebAssembly - see [this previous video](https://datasette.io/videos/day-4-datasette-lite) for more on how that works.
+
+    Until recently, self-hosting Datasette Lite on your own site has been an undocumented and convoluted process. I've just released a [datasette-lite npm package](https://www.npmjs.com/package/datasette-lite) which turns Datasette Lite into a reusable Web Component - something you can install with `npm` or load directly from a CDN.
+
+    The new [Datasette Lite Web Component configuration tool](https://lite.datasette.io/npm/) provides a UI for configuring Datasette Lite plus copy-paste HTML you can drop into any application to load it from [UNPKG](https://unpkg.com) and display your own data.
