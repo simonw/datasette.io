@@ -242,3 +242,12 @@
     Until recently, self-hosting Datasette Lite on your own site has been an undocumented and convoluted process. I've just released a [datasette-lite npm package](https://www.npmjs.com/package/datasette-lite) which turns Datasette Lite into a reusable Web Component - something you can install with `npm` or load directly from a CDN.
 
     The new [Datasette Lite Web Component configuration tool](https://lite.datasette.io/npm/) provides a UI for configuring Datasette Lite plus copy-paste HTML you can drop into any application to load it from [UNPKG](https://unpkg.com) and display your own data.
+
+- year: 2026
+  day: 21
+  title: Datasette Files
+  video_id: m_CXDoCtn1Q
+  notes: |-
+    [datasette-files](https://github.com/datasette/datasette-files) is a plugin that adds file storage and management to Datasette.
+
+    You can [preview it in your browser](https://lite.datasette.io/?install=datasette/datasette-files@37b8563&root=1&data=1#/-/files) using Datasette Lite.
