@@ -247,7 +247,21 @@
   day: 21
   title: Datasette Files
   video_id: m_CXDoCtn1Q
+  link: https://simonwillison.net/2026/Dec/21/datasette-files/
   notes: |-
     [datasette-files](https://github.com/datasette/datasette-files) is a plugin that adds file storage and management to Datasette.
 
     You can [preview it in your browser](https://lite.datasette.io/?install=datasette/datasette-files@37b8563&root=1&data=1#/-/files) using Datasette Lite.
+
+- year: 2026
+  day: 22
+  title: Using OpenTelemetry Traces in Datasette to fix slow SQL
+  video_id: 37mhB09h6E4
+  notes: |-
+    Datasette now has [OpenTelemetry support built in](https://docs.datasette.io/en/latest/internals.html#opentelemetry). In today's video [Alex Garcia](https://alexgarcia.xyz/) uses it to track down a slow SQL query in a dashboard built on 7 million flights, then fixes it with two indexes.
+
+    Three plugins build on those traces:
+
+    - [datasette-otel-viewer](https://github.com/datasette/datasette-otel-viewer) for debugging traces locally
+    - [datasette-otel-otlp-exporter](https://github.com/datasette/datasette-otel-otlp-exporter) for sending them to OTLP endpoints
+    - [datasette-otel-file-exporter](https://github.com/datasette/datasette-otel-file-exporter) for exporting traces to JSON or Parquet, locally or in S3
