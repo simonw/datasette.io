@@ -276,3 +276,12 @@
     [edit.datasette.io](https://edit.datasette.io/) is a free site for creating, modifying and cleaning SQLite databases, running entirely in your browser.
 
     Today's video imports a CSV of [iNaturalist](https://www.inaturalist.org/) pelican observations, extracts columns out into separate tables, uses [Datasette Agent](https://github.com/datasette/datasette-agent) with an [OpenRouter](https://openrouter.ai/) account to find and delete unconfirmed records, then exports the result as a SQLite file.
+
+- year: 2026
+  day: 24
+  title: Sharing SQLite databases with others on dbshare.town
+  video_id: Vv4sgzu250g
+  notes: |-
+    [dbshare.town](https://dbshare.town/) is a social network for sharing SQLite databases, built by [Alex Garcia](https://alexgarcia.xyz/) on the [AT Protocol](https://atproto.com/), the same protocol that backs Bluesky.
+
+    In today's video Alex uploads a database, shows how the files are stored in each user's own personal data server and opens shared databases in [Datasette Lite](https://lite.datasette.io/) - including the [2018 Central Park Squirrel Census](https://dbshare.town/@simonwillison.net/3n46v7zz7ud2d), shown on a map using the [datasette-maplibre](https://github.com/datasette/datasette-maplibre) plugin.
