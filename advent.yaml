@@ -257,6 +257,7 @@
   day: 22
   title: Using OpenTelemetry Traces in Datasette to fix slow SQL
   video_id: 37mhB09h6E4
+  link: https://simonwillison.net/2026/Dec/22/opentelemetry-traces/
   notes: |-
     Datasette now has [OpenTelemetry support built in](https://docs.datasette.io/en/latest/internals.html#opentelemetry). In today's video [Alex Garcia](https://alexgarcia.xyz/) uses it to track down a slow SQL query in a dashboard built on 7 million flights, then fixes it with two indexes.
 
@@ -265,3 +266,13 @@
     - [datasette-otel-viewer](https://github.com/datasette/datasette-otel-viewer) for debugging traces locally
     - [datasette-otel-otlp-exporter](https://github.com/datasette/datasette-otel-otlp-exporter) for sending them to OTLP endpoints
     - [datasette-otel-file-exporter](https://github.com/datasette/datasette-otel-file-exporter) for exporting traces to JSON or Parquet, locally or in S3
+
+- year: 2026
+  day: 23
+  title: Datasette Edit
+  video_id: gC27QLuCSAA
+  link: https://simonwillison.net/2026/Dec/23/datasette-edit/
+  notes: |-
+    [edit.datasette.io](https://edit.datasette.io/) is a free site for creating, modifying and cleaning SQLite databases, running entirely in your browser.
+
+    Today's video imports a CSV of [iNaturalist](https://www.inaturalist.org/) pelican observations, extracts columns out into separate tables, uses [Datasette Agent](https://github.com/datasette/datasette-agent) with an [OpenRouter](https://openrouter.ai/) account to find and delete unconfirmed records, then exports the result as a SQLite file.
