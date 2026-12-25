@@ -16,6 +16,41 @@ So the idea of this plugin is it'll take results that look like this, where in t
 ![Datasette query results with two columns, package and daily\_downloads. Each row is a package such as airtable-export, csv-diff and datasette, with a long JSON array of numbers in the daily\_downloads column.](/static/videos/day-25-building-datasette-plugins/frame-020.jpg)
 *[0:20](https://www.youtube.com/watch?v=28nDezBQD38&t=20s) Query results with JSON arrays of numbers*
 
+Here's the SQL query - <a href="https://lite.datasette.io/#/content/-/query?sql=with+recursive+latest+as+(%0D%0A++select+max(date)+as+d+from+stats%0D%0A)%2C%0D%0Adays(n%2C+date)+as+(%0D%0A++select+179%2C+date(d%2C+%27-179+days%27)+from+latest%0D%0A++union+all%0D%0A++select+n+-+1%2C+date(date%2C+%27%2B1+day%27)+from+days+where+n+%3E+0%0D%0A)%2C%0D%0Apackages+as+(%0D%0A++select+package+from+stats%2C+latest%0D%0A++where+date+%3E+date(d%2C+%27-180+days%27)%0D%0A++group+by+package%0D%0A)%0D%0Aselect%0D%0A++package%2C%0D%0A++json_group_array(downloads)+as+daily_downloads%0D%0Afrom+(%0D%0A++select%0D%0A++++packages.package%2C%0D%0A++++days.date%2C%0D%0A++++coalesce(stats.downloads%2C+0)+as+downloads%0D%0A++from+packages%0D%0A++cross+join+days%0D%0A++left+join+stats%0D%0A++++on+stats.package+%3D+packages.package%0D%0A++++and+stats.date+%3D+days.date%0D%0A++order+by+packages.package%2C+days.date%0D%0A)%0D%0Agroup+by+package%0D%0Aorder+by+package">try it in Datasette Lite</a>:
+
+```sql
+with recursive latest as (
+  select max(date) as d from stats
+),
+days(n, date) as (
+  select 179, date(d, '-179 days') from latest
+  union all
+  select n - 1, date(date, '+1 day') from days where n > 0
+),
+packages as (
+  select package from stats, latest
+  where date > date(d, '-180 days')
+  group by package
+)
+select
+  package,
+  json_group_array(downloads) as daily_downloads
+from (
+  select
+    packages.package,
+    days.date,
+    coalesce(stats.downloads, 0) as downloads
+  from packages
+  cross join days
+  left join stats
+    on stats.package = packages.package
+    and stats.date = days.date
+  order by packages.package, days.date
+)
+group by package
+order by package
+```
+
 So we're going to start by using our cookiecutter template here to create a skeleton for our template. I can say `uvx cookiecutter gh:simonw/datasette-plugin` and it'll ask me some questions. I'm gonna call the plugin `sparklines`, description: Turn JSON arrays of numbers into little charts.
 
 ![A terminal running uvx cookiecutter gh:simonw/datasette-plugin. The eight prompts are answered: plugin\_name sparklines, description "Turn JSON arrays of numbers into little charts", hyphenated and underscored both defaulting to sparklines, github\_username simonw, author\_name Simon Willison, and the static and templates directory options left blank.](/static/videos/day-25-building-datasette-plugins/frame-052.jpg)
@@ -189,7 +224,7 @@ And the great thing about plugins like this is because they're pure Python, they
 ![The "Loading Datasette" screen in Datasette Lite. The steps listed include Loading Python (Pyodide), downloading fixtures.db and content.db, loading micropip and setuptools, installing Datasette, installing datasette-sparklines and Starting Datasette.](/static/videos/day-25-building-datasette-plugins/frame-580.jpg)
 *[9:40](https://www.youtube.com/watch?v=28nDezBQD38&t=580s) Datasette Lite installing the plugin*
 
-When it starts Datasette, our plugin is now working in Datasette Lite with WebAssembly as well.
+When it starts Datasette, <a href="https://lite.datasette.io/?install=datasette-sparklines#/content/-/query?sql=with+recursive+latest+as+(%0D%0A++select+max(date)+as+d+from+stats%0D%0A)%2C%0D%0Adays(n%2C+date)+as+(%0D%0A++select+179%2C+date(d%2C+%27-179+days%27)+from+latest%0D%0A++union+all%0D%0A++select+n+-+1%2C+date(date%2C+%27%2B1+day%27)+from+days+where+n+%3E+0%0D%0A)%2C%0D%0Apackages+as+(%0D%0A++select+package+from+stats%2C+latest%0D%0A++where+date+%3E+date(d%2C+%27-180+days%27)%0D%0A++group+by+package%0D%0A)%0D%0Aselect%0D%0A++package%2C%0D%0A++json_group_array(downloads)+as+daily_downloads%0D%0Afrom+(%0D%0A++select%0D%0A++++packages.package%2C%0D%0A++++days.date%2C%0D%0A++++coalesce(stats.downloads%2C+0)+as+downloads%0D%0A++from+packages%0D%0A++cross+join+days%0D%0A++left+join+stats%0D%0A++++on+stats.package+%3D+packages.package%0D%0A++++and+stats.date+%3D+days.date%0D%0A++order+by+packages.package%2C+days.date%0D%0A)%0D%0Agroup+by+package%0D%0Aorder+by+package">our plugin is now working in Datasette Lite</a> with WebAssembly as well.
 
 ![Datasette Lite showing the same query results with a sparkline for each package, from apple-notes-to-sqlite to datasette-basemap.](/static/videos/day-25-building-datasette-plugins/frame-585.jpg)
 *[9:45](https://www.youtube.com/watch?v=28nDezBQD38&t=585s) The plugin working in Datasette Lite*
