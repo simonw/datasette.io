@@ -286,3 +286,12 @@
     [dbshare.town](https://dbshare.town/) is [Alex Garcia](https://alexgarcia.xyz/)'s project that supports publishing SQLite databases using the [AT Protocol](https://atproto.com/) that backs Bluesky.
 
     In today's video Alex shows how it works, its integration with [Datasette Lite](https://lite.datasette.io/), and how using AT Protocol means Alex doesn't have to host any of the shared files himself despite operating the dbshare.town service.
+
+- year: 2026
+  day: 25
+  title: How I build and release Datasette plugins
+  video_id: 28nDezBQD38
+  notes: |-
+    My full process for building and shipping a new Datasette plugin, using the [datasette-plugin cookiecutter template](https://github.com/simonw/datasette-plugin), GitHub Actions, and a little bit of help from Claude Code.
+
+    The plugin built in the video is [datasette-sparklines](https://github.com/datasette/datasette-sparklines), which turns JSON arrays of numbers into little inline charts. It's [on PyPI](https://pypi.org/project/datasette-sparklines/) and you can try it [in Datasette Lite](https://lite.datasette.io/?install=datasette-sparklines).
