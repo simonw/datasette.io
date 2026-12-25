@@ -281,7 +281,8 @@
   day: 24
   title: Sharing SQLite databases with others on dbshare.town
   video_id: Vv4sgzu250g
+  link: https://simonwillison.net/2026/Dec/24/dbshare-town/
   notes: |-
-    [dbshare.town](https://dbshare.town/) is a social network for sharing SQLite databases, built by [Alex Garcia](https://alexgarcia.xyz/) on the [AT Protocol](https://atproto.com/), the same protocol that backs Bluesky.
+    [dbshare.town](https://dbshare.town/) is [Alex Garcia](https://alexgarcia.xyz/)'s project that supports publishing SQLite databases using the [AT Protocol](https://atproto.com/) that backs Bluesky.
 
-    In today's video Alex uploads a database, shows how the files are stored in each user's own personal data server and opens shared databases in [Datasette Lite](https://lite.datasette.io/) - including the [2018 Central Park Squirrel Census](https://dbshare.town/@simonwillison.net/3n46v7zz7ud2d), shown on a map using the [datasette-maplibre](https://github.com/datasette/datasette-maplibre) plugin.
+    In today's video Alex shows how it works, its integration with [Datasette Lite](https://lite.datasette.io/), and how using AT Protocol means Alex doesn't have to host any of the shared files himself despite operating the dbshare.town service.
