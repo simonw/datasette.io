@@ -494,3 +494,6 @@
 - repo: datasette/datasette-checkbox
   tags:
   - UI
+- repo: poyeshsoftware/datasette-bearoff
+  tags:
+  - SQL Functions
