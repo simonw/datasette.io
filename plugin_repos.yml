@@ -494,3 +494,7 @@
 - repo: datasette/datasette-checkbox
   tags:
   - UI
+- repo: automatio-co/datasette-enrichments-automatio
+  tags:
+  - Enrichment
+  - AI
